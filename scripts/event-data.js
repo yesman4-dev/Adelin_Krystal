@@ -1,51 +1,34 @@
-/**
- * DTO principal del evento. Cambiar estos valores actualiza toda la invitación.
- */
 class EventDTO {
-  constructor({ name, displayName, dateTime, durationHours, venue, latitude, longitude, attendance, song, childhoodPhotos, portraitPhotos }) {
-    this.name = name;
-    this.displayName = displayName;
-    this.dateTime = new Date(dateTime);
-    this.durationHours = durationHours;
-    this.venue = venue;
-    this.latitude = latitude;
-    this.longitude = longitude;
-    this.attendance = Object.freeze({ ...attendance });
-    this.song = Object.freeze({ ...song });
-    this.childhoodPhotos = Object.freeze(childhoodPhotos.map((photo) => Object.freeze({ ...photo })));
-    this.portraitPhotos = Object.freeze(portraitPhotos.map((photo) => Object.freeze({ ...photo })));
+  constructor(data) {
+    Object.assign(this, data);
+    this.dateTime = new Date(data.dateTime);
+    this.attendance = Object.freeze({ ...data.attendance });
+    this.song = Object.freeze({ ...data.song });
+    this.childhoodPhotos = Object.freeze([]);
+    this.portraitPhotos = Object.freeze(data.portraitPhotos.map(photo => Object.freeze({ ...photo })));
     Object.freeze(this);
   }
 }
 
 window.EVENT_DATA = new EventDTO({
-  name: "Emily Sofía Sanches Molina",
-  displayName: "Emily Sofía",
-  // Zona horaria de Honduras (UTC-6). El 23 de noviembre de 2026 cae lunes.
-  dateTime: "2026-11-23T17:00:00-06:00",
+  name: "Adelin Krystal Moreno Gunera",
+  displayName: "Adelin Krystal",
+  dateTime: "2026-12-26T17:00:00-06:00",
   durationHours: 5,
-  venue: "Casa de habitación",
-  latitude: 13.177734,
-  longitude: -87.136597,
+  venue: "Iglesia Quien como Dios · Barrio San Miguel",
+  reception: "Casa de habitación",
+  location: Object.freeze({ latitude: 13.1186142, longitude: -86.9941864 }),
   attendance: {
-    phone: "50489030844",
-    maxGuests: 2,
-    message: "Hola, confirmo asistencia a los XV años de Emily Sofía Sanches Molina el lunes 23 de noviembre de 2026 a las 5:00 p. m. ¡Gracias por la invitación!",
+    phone: "50432614539",
+    message: "Hola, confirmo mi asistencia a la celebración de los 17 años de Adelin Krystal Moreno Gunera el sábado 26 de diciembre de 2026. ¡Gracias por la invitación!",
   },
   song: {
-    title: "The Climb",
-    artist: "Miley Cyrus",
-    source: "assets/audio/the-climb.mp3",
+    title: "Give Me Everything (Stripped)",
+    artist: "Música de la celebración",
+    source: "assets/audio/Give Me Everything (Stripped).mp3",
   },
-  childhoodPhotos: [
-    { src: "assets/images/lizzy-childhood-01.jpg", alt: "Emily Sofía de bebé sentada con un vestido de flores", caption: "Mis primeros pasos" },
-    { src: "assets/images/lizzy-childhood-02.jpg", alt: "Primer plano de Emily Sofía cuando era bebé", caption: "Pequeños momentos, grandes recuerdos" },
-    { src: "assets/images/lizzy-childhood-03.jpg", alt: "Emily Sofía de niña con vestido blanco y celeste", caption: "Una sonrisa que creció conmigo" },
-    { src: "assets/images/lizzy-childhood-04.jpg", alt: "Emily Sofía de niña junto al árbol de Navidad", caption: "Sueños de infancia" },
-  ],
   portraitPhotos: [
-    { src: "assets/images/lizzy-hero.jpg", alt: "Emily Sofía con vestido rosa en una cabina floral", caption: "La magia de mis XV" },
-    { src: "assets/images/lizzy-portrait-01.jpg", alt: "Emily Sofía sentada entre flores rosadas y lilas", caption: "Un sueño hecho realidad" },
-    { src: "assets/images/lizzy-portrait-02.jpg", alt: "Retrato de Emily Sofía sonriendo con corona", caption: "Mi momento de brillar" },
+    { src: "assets/images/WhatsApp Image 2026-12-15 at 5.56.26 PM (1).jpeg", alt: "Adelin con vestido elegante y flores", caption: "La protagonista de esta velada" },
+    { src: "assets/images/IMG_0733.JPG.jpeg", alt: "Retrato en blanco y negro de Adelin frente a un espejo", caption: "Una nueva historia comienza" },
   ],
 });
