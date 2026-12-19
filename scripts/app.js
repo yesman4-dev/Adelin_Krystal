@@ -2,7 +2,7 @@
   'use strict';
   class InvitationApp {
     constructor(event) { this.event = event; this.audio = document.querySelector('#event-audio'); }
-    init() { this.opening(); this.music(); this.countdown(); this.calendar(); this.photos(); this.attendance(); this.location(); }
+    init() { this.attendance(); this.opening(); this.music(); this.countdown(); this.calendar(); this.photos(); this.location(); }
     opening() {
       const button = document.querySelector('#open-invitation');
       button.focus();
@@ -69,6 +69,9 @@
           element.textContent = admission;
           element.hidden = false;
         }
+        const heroAdmission = document.getElementById('admission-hero');
+        heroAdmission.innerHTML = `<span>Invitación válida para</span><strong>${partySize} ${partySize === 1 ? 'persona' : 'personas'}</strong>`;
+        heroAdmission.hidden = false;
         message = `${message}\n\nMi invitación es válida para ${partySize} ${partySize === 1 ? 'persona' : 'personas'}.`;
       }
       document.querySelector('#attendance-link').href = `https://wa.me/${this.event.attendance.phone}?text=${encodeURIComponent(message)}`;
