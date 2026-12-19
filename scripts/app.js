@@ -2,7 +2,7 @@
   'use strict';
   class InvitationApp {
     constructor(event) { this.event = event; this.audio = document.querySelector('#event-audio'); }
-    init() { this.attendance(); this.opening(); this.music(); this.countdown(); this.calendar(); this.photos(); this.location(); }
+    init() { this.opening(); this.attendance(); this.music(); this.countdown(); this.calendar(); this.photos(); this.location(); }
     opening() {
       const button = document.querySelector('#open-invitation');
       button.focus();
@@ -66,6 +66,7 @@
         const admission = `Con mucho cariño hemos reservado un lugar en su honor, admisión válida para ${partySize} ${partySize === 1 ? 'persona' : 'personas'}.`;
         for (const id of ['admission-opening', 'admission-rsvp']) {
           const element = document.getElementById(id);
+          if (!element) continue;
           element.textContent = admission;
           element.hidden = false;
         }
