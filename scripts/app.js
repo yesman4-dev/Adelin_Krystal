@@ -62,14 +62,21 @@
       const partySize = this.event.attendance.allowedPartySizes.find(size => String(size) === requested);
       let message = this.event.attendance.message;
       if (partySize) {
-        const admission = `Con mucho cariño hemos reservado un lugar en su honor, admisión válida para ${partySize} ${partySize === 1 ? 'persona' : 'personas'}.`;
+        const personLabel = partySize === 1 ? 'persona' : 'personas';
         for (const id of ['admission-opening', 'admission-rsvp']) {
           const element = document.getElementById(id);
           if (!element) continue;
-          element.textContent = admission;
+          const number = document.createElement('span');
+          number.className = 'admission-number';
+          number.textContent = String(partySize);
+          element.replaceChildren(
+            document.createTextNode('Con mucho cariño hemos reservado un lugar en su honor, admisión válida para '),
+            number,
+            document.createTextNode(` ${personLabel}.`)
+          );
           element.hidden = false;
         }
-        message = `${message}\n\nMi invitación es válida para ${partySize} ${partySize === 1 ? 'persona' : 'personas'}.`;
+        message = `${message}\n\nMi invitación es válida para ${partySize} ${personLabel}.`;
       }
       document.querySelector('#attendance-link').href = `https://wa.me/${this.event.attendance.phone}?text=${encodeURIComponent(message)}`;
     }

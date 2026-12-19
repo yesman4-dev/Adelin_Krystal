@@ -26,6 +26,7 @@
 @media(max-width:700px){.gift{padding:35px 23px}.gift-content h3{font-size:2.2rem}.gift-content p strong{white-space:normal}}
 
 .admission[hidden]{display:none!important}
+.admission-number{font-family:var(--sans);font-size:.78em;font-weight:600;font-variant-numeric:lining-nums tabular-nums}
 .opening .admission-opening,.rsvp .admission-rsvp{max-width:580px;margin:18px auto 24px;padding:13px 22px;border:1px solid #b9829e;border-radius:4px;background:#fffaf5d9;color:#624b5d;font:500 1.12rem/1.35 var(--serif);box-shadow:0 8px 25px #66445219}
 .rsvp .admission-rsvp{margin:0 auto 28px;background:#fff9fb}
 
