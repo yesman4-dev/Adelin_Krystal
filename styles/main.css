@@ -35,9 +35,12 @@
 .opening{overflow-y:auto}
 @media(max-width:700px){
   .opening{justify-content:flex-start;padding:24px 20px 40px}
-  .envelope{flex:none;height:145px;margin:115px auto 8px}
-  .envelope-letter{top:-100px;height:180px;padding:20px 8px;justify-content:flex-start;gap:4px;border:3px double #d8b9c8}
+  .envelope{flex:none;height:285px;margin:20px auto 8px}
+  .envelope-back,.envelope-front,.envelope-flap{top:150px;bottom:0}
+  .envelope-letter{top:0;height:175px;padding:12px 8px;gap:4px;border:3px double #d8b9c8}
+  .envelope-seal{top:225px}
   .envelope-letter span{font-size:.95rem}
   .envelope-letter strong{font-size:1.8rem}
   .envelope-letter em{font-size:1.4rem}
+  .envelope.animated .envelope-letter{transform:translateY(-35px)}
 }
