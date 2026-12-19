@@ -58,7 +58,21 @@
         if (items.length > 2) for(let i=0;i<Math.ceil(items.length/2);i++){const button=document.createElement('button');button.type='button';button.textContent=String(i+1);button.setAttribute('aria-label',`Página ${i+1}`);button.addEventListener('click',()=>{page=i;render()});pagination.append(button)}
       }; render();
     }
-    attendance() { document.querySelector('#attendance-link').href = `https://wa.me/${this.event.attendance.phone}?text=${encodeURIComponent(this.event.attendance.message)}`; }
+    attendance() {
+      const requested = new URLSearchParams(window.location.search).get('cupos');
+      const partySize = this.event.attendance.allowedPartySizes.find(size => String(size) === requested);
+      let message = this.event.attendance.message;
+      if (partySize) {
+        const admission = `Con mucho cariño hemos reservado un lugar en su honor, admisión válida para ${partySize} ${partySize === 1 ? 'persona' : 'personas'}.`;
+        for (const id of ['admission-opening', 'admission-rsvp']) {
+          const element = document.getElementById(id);
+          element.textContent = admission;
+          element.hidden = false;
+        }
+        message = `${message}\n\nMi invitación es válida para ${partySize} ${partySize === 1 ? 'persona' : 'personas'}.`;
+      }
+      document.querySelector('#attendance-link').href = `https://wa.me/${this.event.attendance.phone}?text=${encodeURIComponent(message)}`;
+    }
     location() {
       const { latitude, longitude } = this.event.location;
       const delta = 0.009;

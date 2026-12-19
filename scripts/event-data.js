@@ -20,6 +20,7 @@ window.EVENT_DATA = new EventDTO({
   location: Object.freeze({ latitude: 13.1186142, longitude: -86.9941864 }),
   attendance: {
     phone: "50432614539",
+    allowedPartySizes: [1, 2, 4],
     message: "Hola, confirmo mi asistencia a la celebración de los 17 años de Adelin Krystal Moreno Gunera el sábado 26 de diciembre de 2026. ¡Gracias por la invitación!",
   },
   song: {

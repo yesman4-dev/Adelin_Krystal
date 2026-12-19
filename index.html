@@ -25,6 +25,7 @@
     <div class="envelope" id="envelope" aria-hidden="true"><div class="envelope-back"></div><div class="envelope-letter"><span>Una velada extraordinaria</span><strong>Mis 17 años</strong><em>Adelin Krystal</em></div><div class="envelope-front"></div><div class="envelope-flap"></div><div class="envelope-seal">A</div></div>
     <h1 id="opening-title">Querido y gentil lector...</h1>
     <p>El diamante de la temporada está por celebrar sus 17 años. Su presencia hará aún más especial esta noche.</p>
+    <p class="admission admission-opening" id="admission-opening" hidden></p>
     <button class="button button-dark" id="open-invitation" type="button">Abrir la magia <span aria-hidden="true">✦</span></button>
     <small>Esta invitación tiene música</small>
   </div>
@@ -46,7 +47,7 @@
     <section class="music-section section"><span class="overline">La melodía de esta historia</span><h2>Una canción para recordar</h2><div class="music-card"><div class="record" id="record"><span>17</span></div><div><span class="overline">Ahora suena</span><h3>Give Me Everything (Stripped)</h3><p>Pulsa el control superior para pausar o continuar</p><div class="progress"><span id="current-time">0:00</span><input id="audio-progress" type="range" min="0" max="100" value="0" aria-label="Progreso de la canción"><span id="duration">0:00</span></div></div></div><audio id="event-audio" preload="metadata" loop src="assets/audio/Give Me Everything (Stripped).mp3"></audio></section>
 
     <section class="closing"><div><span class="overline">Atentamente</span><h2>Lady Whistledown's</h2><p>Nos vemos en la celebración de mis 17 años</p><span class="script">Adelin Krystal</span></div></section>
-    <section class="rsvp section" id="confirmacion"><span class="overline">Su presencia será un honor</span><h2>Confirma tu asistencia</h2><p>El mensaje ya está preparado. Solo debes abrir WhatsApp y enviarlo.</p><a class="button button-dark" id="attendance-link" href="#" target="_blank" rel="noopener noreferrer">Confirmar por WhatsApp ↗</a><small>+504 3261-4539</small></section>
+    <section class="rsvp section" id="confirmacion"><span class="overline">Su presencia será un honor</span><h2>Confirma tu asistencia</h2><p class="admission admission-rsvp" id="admission-rsvp" hidden></p><p>El mensaje ya está preparado. Solo debes abrir WhatsApp y enviarlo.</p><a class="button button-dark" id="attendance-link" href="#" target="_blank" rel="noopener noreferrer">Confirmar por WhatsApp ↗</a><small>+504 3261-4539</small></section>
   </main>
   <footer>Los 17 años de Adelin Krystal Moreno Gunera · 2026</footer>
 </body>
