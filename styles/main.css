@@ -33,14 +33,25 @@
 .rsvp .admission-rsvp{max-width:630px;padding:20px 28px;border-width:2px;font-size:1.5rem;font-weight:600}
 @media(max-width:700px){.opening .admission-opening{font-size:1.17rem;margin:14px auto;padding:13px 16px}.rsvp .admission-rsvp{font-size:1.25rem}}
 .opening{overflow-y:auto}
+.envelope-seal{z-index:2;padding:0;cursor:pointer;touch-action:manipulation;box-shadow:0 0 0 0 #bd91a55c;animation:seal-pulse 2.4s ease-in-out infinite}
+.envelope-seal:focus-visible{outline:3px solid #6d4b60;outline-offset:5px}
+.envelope.animated .envelope-seal{pointer-events:none}
+.opening .seal-hint{margin:12px auto 0;color:var(--plum);font:600 .75rem/1.4 var(--sans);letter-spacing:.04em}
+.seal-hint span{font-size:1.2rem;vertical-align:-.06em}
+@keyframes seal-pulse{50%{box-shadow:0 0 0 9px #bd91a538}}
 @media(max-width:700px){
   .opening{justify-content:flex-start;padding:24px 20px 40px}
-  .envelope{flex:none;height:285px;margin:20px auto 8px}
-  .envelope-back,.envelope-front,.envelope-flap{top:150px;bottom:0}
-  .envelope-letter{top:0;height:175px;padding:12px 8px;gap:4px;border:3px double #d8b9c8}
-  .envelope-seal{top:225px}
+  .opening>.overline{max-width:310px;margin:0 auto 3px;font-size:.58rem;line-height:1.5}
+  .envelope{flex:none;width:min(340px,86vw);height:225px;margin:13px auto 0}
+  .envelope-back,.envelope-front,.envelope-flap{top:95px;bottom:0}
+  .envelope-letter{top:0;height:150px;padding:12px 8px 0;justify-content:flex-start;gap:3px;border:3px double #d8b9c8}
+  .envelope-seal{top:160px;width:64px;height:64px}
   .envelope-letter span{font-size:.95rem}
   .envelope-letter strong{font-size:1.8rem}
   .envelope-letter em{font-size:1.4rem}
   .envelope.animated .envelope-letter{transform:translateY(-35px)}
+  .opening h1,.opening .opening-message{display:none}
+  .opening .seal-hint{margin:10px auto 0;font-size:.72rem}
+  .opening .admission-opening{max-width:340px;margin:12px auto;padding:10px 14px;font-size:1rem;line-height:1.2}
+  .opening small{margin-top:4px}
 }

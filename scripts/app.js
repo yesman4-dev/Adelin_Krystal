@@ -5,12 +5,11 @@
     init() { this.opening(); this.attendance(); this.music(); this.countdown(); this.calendar(); this.photos(); this.location(); }
     opening() {
       const button = document.querySelector('#open-invitation');
-      button.focus();
       button.addEventListener('click', () => {
         document.querySelector('#envelope').classList.add('animated');
         this.audio.play().catch(() => {});
         setTimeout(() => { document.querySelector('#opening').classList.add('opened'); document.body.classList.remove('locked'); document.querySelector('.monogram').focus(); }, 1000);
-      });
+      }, { once: true });
     }
     music() {
       const toggle = document.querySelector('#music-toggle');
