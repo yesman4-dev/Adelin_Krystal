@@ -42,10 +42,11 @@
 @media(max-width:700px){
   .opening{justify-content:flex-start;padding:24px 20px 40px}
   .opening>.overline{max-width:310px;margin:0 auto 3px;font-size:.58rem;line-height:1.5}
-  .envelope{flex:none;width:min(340px,86vw);height:225px;margin:13px auto 0}
-  .envelope-back,.envelope-front,.envelope-flap{top:95px;bottom:0}
-  .envelope-letter{top:0;height:150px;padding:12px 8px 0;justify-content:flex-start;gap:3px;border:3px double #d8b9c8}
-  .envelope-seal{top:160px;width:64px;height:64px}
+  .envelope{flex:none;width:min(340px,86vw);height:215px;margin:13px auto 0}
+  .envelope-back,.envelope-front,.envelope-flap{top:100px;bottom:0}
+  .envelope-letter{top:0;left:4%;width:92%;height:145px;padding:12px 8px 0;justify-content:flex-start;gap:3px;border:3px double #d8b9c8}
+  .envelope-front{clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%)}
+  .envelope-seal{top:166px;width:64px;height:64px}
   .envelope-letter span{font-size:.95rem}
   .envelope-letter strong{font-size:1.8rem}
   .envelope-letter em{font-size:1.4rem}
