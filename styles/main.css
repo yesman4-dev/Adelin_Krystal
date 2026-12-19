@@ -33,3 +33,11 @@
 .rsvp .admission-rsvp{max-width:630px;padding:20px 28px;border-width:2px;font-size:1.5rem;font-weight:600}
 @media(max-width:700px){.opening .admission-opening{font-size:1.17rem;margin:14px auto;padding:13px 16px}.rsvp .admission-rsvp{font-size:1.25rem}}
 .opening{overflow-y:auto}
+@media(max-width:700px){
+  .opening{justify-content:flex-start;padding:24px 20px 40px}
+  .envelope{flex:none;height:145px;margin:115px auto 8px}
+  .envelope-letter{top:-100px;height:180px;padding:20px 8px;justify-content:flex-start;gap:4px;border:3px double #d8b9c8}
+  .envelope-letter span{font-size:.95rem}
+  .envelope-letter strong{font-size:1.8rem}
+  .envelope-letter em{font-size:1.4rem}
+}
