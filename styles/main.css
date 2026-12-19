@@ -30,6 +30,6 @@
 .rsvp .admission-rsvp{margin:0 auto 28px;background:#fff9fb}
 
 .opening .admission-opening{max-width:480px;margin:20px auto;padding:17px 24px;border:2px solid #9e6885;background:#fffaf5;color:#503447;font:600 1.35rem/1.2 var(--serif);box-shadow:0 12px 35px #624b5d35}
-.hero-admission[hidden]{display:none!important}.hero-admission{display:flex;flex-direction:column;align-items:center;gap:3px;width:fit-content;min-width:230px;margin:20px auto 8px;padding:10px 24px;border:2px solid #f3d9e7;background:#452d3dc9;box-shadow:0 10px 30px #211a2580}.hero-admission span{font:600 .65rem var(--sans);letter-spacing:.18em;text-transform:uppercase}.hero-admission strong{font:600 clamp(1.7rem,4vw,2.4rem) var(--serif);line-height:1.1}.rsvp .admission-rsvp{max-width:630px;padding:20px 28px;border-width:2px;font-size:1.5rem;font-weight:600}
-@media(max-width:700px){.opening .admission-opening{font-size:1.17rem;margin:14px auto;padding:13px 16px}.hero-admission{margin-top:14px}.rsvp .admission-rsvp{font-size:1.25rem}}
+.rsvp .admission-rsvp{max-width:630px;padding:20px 28px;border-width:2px;font-size:1.5rem;font-weight:600}
+@media(max-width:700px){.opening .admission-opening{font-size:1.17rem;margin:14px auto;padding:13px 16px}.rsvp .admission-rsvp{font-size:1.25rem}}
 .opening{overflow-y:auto}
